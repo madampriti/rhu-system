@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_patients }}</div>
+        <div>Total Patients</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_consultations }}</div>
+        <div>Consultations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ pending_vaccines }}</div>
+        <div>Pending Vaccines</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ low_stock_items }}</div>
+        <div>Low Stock Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ today_appointments }}</div>
+        <div>Today's Appointments</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <a href="/patients/add" class="btn" style="text-align: center;">➕ Register Patient</a>
+        <a href="/appointments" class="btn" style="text-align: center;">📅 View Appointments</a>
+        <a href="/inventory/add" class="btn" style="text-align: center;">📦 Add Inventory</a>
+        <a href="/reports/fhsis" class="btn" style="text-align: center;">📊 FHSIS Report</a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📢 Announcements</h3>
+    <ul>
+        <li>📅 Free vaccination every Monday & Wednesday, 8AM - 12PM</li>
+        <li>🤰 Prenatal check-up every Tuesday & Thursday</li>
+        <li>💊 Medicine distribution for hypertension every Friday</li>
+        <li>👶 Child Health Week: July 15-19, 2024</li>
+    </ul>
+</div>
+{% endblock %}

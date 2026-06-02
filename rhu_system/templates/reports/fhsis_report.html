@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>📊 FHSIS Monthly Report - {{ year }}</h2>
+    
+    <table>
+        <thead>
+            <tr><th>Month</th><th>Total Consultations</th><th>Prenatal</th><th>Coverage %</th></tr>
+        </thead>
+        <tbody>
+            {% for data in monthly_data %}
+            <tr>
+                <td>
+                    {% if data.month == 1 %}January
+                    {% elif data.month == 2 %}February
+                    {% elif data.month == 3 %}March
+                    {% elif data.month == 4 %}April
+                    {% elif data.month == 5 %}May
+                    {% elif data.month == 6 %}June
+                    {% elif data.month == 7 %}July
+                    {% elif data.month == 8 %}August
+                    {% elif data.month == 9 %}September
+                    {% elif data.month == 10 %}October
+                    {% elif data.month == 11 %}November
+                    {% else %}December
+                    {% endif %}
+                </td>
+                <td>{{ data.consultations }}</td>
+                <td>{{ data.prenatal }}</td>
+                <td>{{ (data.prenatal / data.consultations * 100)|round(1) if data.consultations > 0 else 0 }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 1rem;">
+        <button onclick="window.print()" class="btn">🖨️ Print Report</button>
+        <button onclick="location.reload()" class="btn">🔄 Refresh</button>
+    </div>
+</div>
+{% endblock %}

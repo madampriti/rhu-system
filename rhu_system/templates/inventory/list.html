@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>📦 Inventory Management</h2>
+    
+    <div style="margin-bottom: 1rem;">
+        <a href="/inventory/add" class="btn">➕ Add New Item</a>
+        <a href="/inventory/low-stock" class="btn btn-warning">⚠️ Low Stock Items</a>
+    </div>
+    
+    <form method="GET" style="margin-bottom: 1rem;">
+        <select name="category" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat[0] }}" {% if request.args.get('category') == cat[0] %}selected{% endif %}>
+                    {{ cat[0] }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+    
+    <table>
+        <thead>
+            <tr><th>Item</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr style="{% if item.is_low_stock %}background:#fff3cd{% endif %}">
+                <td>{{ item.item_name }}<br><small>{{ item.generic_name }}</small></td>
+                <td>{{ item.category }}</td>
+                <td><strong>{{ item.quantity }}</strong> {{ item.unit }}</td>
+                <td>{{ item.unit_price|default('--') }}</td>
+                <td>{{ item.expiry_date or 'N/A' }}</td>
+                <td>
+                    {% if item.is_low_stock %}
+                        <span style="color:#f39c12;">⚠️ Low Stock</span>
+                    {% elif item.is_expired %}
+                        <span style="color:#c0392b;">❌ Expired</span>
+                    {% else %}
+                        <span style="color:#27ae60;">✓ Good</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/inventory/{{ item.id }}/edit" class="btn">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

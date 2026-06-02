@@ -1,0 +1,18 @@
+@"
+# Database files (don't upload to GitHub)
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+.idea/
+"@ | Out-File -FilePath .gitignore -Encoding UTF8
